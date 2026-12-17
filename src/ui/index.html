@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tell — Read the utility. Call the round.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0c0e'/%3E%3Cpath d='M17 18h30v7H35v22h-7V25H17z' fill='%232f7cf6'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">Tell</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#workbench">Workbench</a>
+        <a href="#blueprints">Blueprints</a>
+        <a href="#radar">Timing Dial</a>
+        <a href="#inspector">Data Schema</a>
+        <a href="#methodology">Methodology</a>
+      </nav>
+      <div class="topbar-actions">
+        <button id="btn-focus-mode" class="btn btn-ghost" type="button">Focus Mode</button>
+        <button id="btn-copy-top" class="btn btn-primary" type="button">Copy Cue</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Live Tactical CAD Workbench -->
+    <section class="hero" id="workbench">
+      <div class="container hero-header">
+        <div>
+          <p class="eyebrow">01 · CATEGORY 1 · VALORANT &amp; GAME CHANGERS</p>
+          <h1>Read the utility.<br />Call the round.</h1>
+        </div>
+        <div class="hero-copy">
+          <p>
+            A deterministic opening-round utility timing scrubber and 3-line pre-round
+            cue card. Turn noisy match tendencies into crisp freeze-time calls in under ten seconds—zero spreadsheet clutter, zero black-box AI slop.
+          </p>
+          <div class="hero-meta">
+            <span class="pill">0:00–0:25 Clock</span>
+            <span class="pill">GRID-Compatible JSON</span>
+            <span class="pill">JetBrains + Junie Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle architectural horizon band matching reference depth -->
+      <div class="horizon-band">
+        <div class="container">
+          <div class="workbench-shell" id="workbench-shell">
+            <div class="shell-chrome">
+              <div class="shell-dots">
+                <span></span><span></span><span></span>
+                <span class="mono shell-path" id="shell-title">tell://ascent/attack/anti-eco</span>
+              </div>
+              <div class="shell-toggles">
+                <button type="button" id="toggle-vectors" class="chip-btn active">Vectors</button>
+                <button type="button" id="toggle-grid" class="chip-btn active">Grid</button>
+                <button type="button" id="toggle-exit-focus" class="chip-btn hidden">Exit Focus</button>
+              </div>
+            </div>
+
+            <div class="workbench-grid">
+              <!-- Left Filter & Event Rail -->
+              <aside class="rail">
+                <div class="rail-group">
+                  <label class="rail-label" for="f-map">MAP</label>
+                  <select id="f-map" class="control"></select>
+                </div>
+                <div class="rail-group">
+                  <label class="rail-label" for="f-side">SIDE</label>
+                  <select id="f-side" class="control">
+                    <option value="ALL">All Sides</option>
+                    <option value="Attack">Attack</option>
+                    <option value="Defense">Defense</option>
+                  </select>
+                </div>
+                <div class="rail-group">
+                  <label class="rail-label" for="f-econ">ECONOMY</label>
+                  <select id="f-econ" class="control">
+                    <option value="ALL">All Economies</option>
+                    <option value="Pistol">Pistol (Round 1)</option>
+                    <option value="Anti-Eco">Anti-Eco (Round 2)</option>
+                    <option value="Full Buy">Full Buy</option>
+                  </select>
+                </div>
+
+                <div class="rail-group">
+                  <label class="rail-label" for="f-compare">COMPARE PROFILE</label>
+                  <select id="f-compare" class="control" aria-describedby="compare-hint"></select>
+                  <span id="compare-hint" class="compare-hint">Compare this profile with another loaded profile.</span>
+                </div>
+
+                <div class="rail-divider"></div>
+
+                <div class="rail-section-head">
+                  <span class="rail-label">TIMED EVENTS</span>
+                  <span class="mono muted" id="event-count">3</span>
+                </div>
+                <div id="event-list" class="event-list"></div>
+              </aside>
+
+              <!-- Center CAD Blueprint Canvas -->
+              <section class="viewport">
+                <div class="viewport-hud-top">
+                  <span class="mono hud-tag" id="hud-opponent">—</span>
+                  <span class="mono hud-tag hud-accent" id="hud-window-badge">0:08.0</span>
+                </div>
+                <div class="blueprint-stage" id="blueprint-stage">
+                  <svg id="blueprint-svg" viewBox="0 0 600 380" role="img" aria-label="Tactical opening utility blueprint"></svg>
+                </div>
+                <div class="viewport-scrubber">
+                  <div class="playback-controls">
+                    <button id="btn-play" class="btn-icon" type="button" aria-label="Play opening clock">▶</button>
+                    <button id="btn-reset" class="btn-icon" type="button" aria-label="Reset clock">↺</button>
+                    <button id="btn-speed" class="chip-btn mono" type="button">1.0×</button>
+                    <span class="mono clock-readout" id="clock-label">0:08</span>
+                  </div>
+                  <div class="scrubber-track-wrap">
+                    <input id="f-sec" type="range" min="0" max="25" step="0.5" value="8" aria-label="Opening round clock in seconds" />
+                    <div id="tick-markers" class="tick-markers"></div>
+                  </div>
+                  <span class="mono muted hint-keys">Space · ←/→ · C</span>
+                </div>
+              </section>
+
+              <!-- Right 3-Line Pre-Round Cue Card -->
+              <aside class="cue-panel">
+                <div class="cue-head">
+                  <div>
+                    <span class="rail-label">PRE-ROUND CUE CARD</span>
+                    <h2 id="cue-title">—</h2>
+                  </div>
+                  <div class="conf-badge mono" id="cue-confidence">86%</div>
+                </div>
+
+                <div class="cue-metrics">
+                  <div>
+                    <span class="micro">SAMPLE</span>
+                    <strong class="mono" id="cue-sample">n=14</strong>
+                  </div>
+                  <div>
+                    <span class="micro">PACE</span>
+                    <strong class="mono" id="cue-risk">High</strong>
+                  </div>
+                  <div>
+                    <span class="micro">TOP GAP</span>
+                    <strong class="mono" id="cue-gap">—</strong>
+                  </div>
+                </div>
+
+                <div class="cue-lines">
+                  <article class="cue-block">
+                    <span class="cue-kicker">01 · OBSERVED TELL</span>
+                    <p id="cue-tell">—</p>
+                  </article>
+                  <article class="cue-block cue-block-window">
+                    <span class="cue-kicker">02 · TIMING WINDOW</span>
+                    <p id="cue-window">—</p>
+                  </article>
+                  <article class="cue-block cue-block-call">
+                    <span class="cue-kicker">03 · COUNTER-CALL</span>
+                    <p id="cue-call">—</p>
+                  </article>
+                </div>
+
+                <div class="active-event-card" id="active-event-detail"></div>
+
+                <div class="cue-actions">
+                  <button id="btn-copy-cue" class="btn btn-primary btn-full" type="button">Copy 3-Line Call</button>
+                  <button id="btn-export-profile" class="btn btn-ghost btn-full" type="button">Export JSON</button>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2x2 Bento Blueprint Showcase -->
+    <section class="section" id="blueprints">
+      <div class="container">
+        <div class="split-header">
+          <div>
+            <p class="eyebrow">02 · TACTICAL BLUEPRINTS</p>
+            <h2>Every opening second,<br />mapped before freeze ends.</h2>
+          </div>
+          <p class="muted">
+            Switch profiles above and every diagnostic tile updates deterministically—showing utility overlap, unguarded gaps, and economy pacing without asking an LLM to guess.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-card">
+            <div class="bento-visual" id="bento-overlap"></div>
+            <h3>Utility Coverage &amp; Gaps</h3>
+            <p class="muted">Exact active duration vs. quiet contest intervals across 0:00–0:25.</p>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-visual" id="bento-economy"></div>
+            <h3>Economy Timing Comparison</h3>
+            <p class="muted">First-contact timestamps across Pistol, Anti-Eco, and Full Buy profiles.</p>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-visual" id="bento-cadence"></div>
+            <h3>Event Sequence Spec</h3>
+            <p class="muted">Ordered throw-to-bloom cadence for every active map lane and site choke.</p>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-visual bento-cue-preview" id="bento-mini-cue"></div>
+            <h3>IGL Freeze-Time Card</h3>
+            <p class="muted">Zero-jargon 3-line summary built for fast comms or Discord prep sheets.</p>
+          </div>
+
+          <div class="bento-card compare-card">
+            <h3>Opening Timing Comparison</h3>
+            <p class="muted">Side-by-side first tell, total utility coverage, and largest quiet window.</p>
+            <div class="compare-strip" id="profile-comparison" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Horizontal Parameter Ruler Strip -->
+    <section class="section section-tight">
+      <div class="container">
+        <div class="ruler-strip" id="ruler-strip"></div>
+      </div>
+    </section>
+
+    <!-- Orbital Timing Dial -->
+    <section class="section" id="radar">
+      <div class="container">
+        <div class="split-header">
+          <div>
+            <p class="eyebrow">03 · TIMING DIAL</p>
+            <h2>Precision down to<br />the half-second.</h2>
+          </div>
+          <p class="muted">
+            The orbital dial sweeps the same 25-second opening window live with your scrubber. Bright arcs show committed enemy utility; open tracks highlight exploitable timings.
+          </p>
+        </div>
+
+        <div class="radar-stage">
+          <svg id="radar-svg" viewBox="0 0 480 480" role="img" aria-label="Orbital opening round timing dial"></svg>
+          <div class="radar-telemetry">
+            <div class="telemetry-cell">
+              <span class="micro">ACTIVE CLOCK</span>
+              <strong class="mono" id="rad-clock">0:08</strong>
+            </div>
+            <div class="telemetry-cell">
+              <span class="micro">CURRENT ROLE</span>
+              <strong class="mono" id="rad-role">—</strong>
+            </div>
+            <div class="telemetry-cell">
+              <span class="micro">WINDOW ENDS</span>
+              <strong class="mono" id="rad-end">—</strong>
+            </div>
+            <div class="telemetry-cell">
+              <span class="micro">NEXT TELL</span>
+              <strong class="mono" id="rad-next">—</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Schema Inspector & Custom JSON Import -->
+    <section class="section" id="inspector">
+      <div class="container">
+        <div class="split-header">
+          <div>
+            <p class="eyebrow">04 · GRID-COMPATIBLE SCHEMA</p>
+            <h2>Drop in match data.<br />Validate instantly.</h2>
+          </div>
+          <p class="muted">
+            Tell runs entirely on deterministic client-side rules. Paste a custom or GRID-adapted profile JSON below—our validator verifies timestamps and zones before mounting it live into the workbench.
+          </p>
+        </div>
+
+        <div class="inspector-grid">
+          <div class="inspector-panel">
+            <div class="panel-bar">
+              <span class="mono muted">profile-import.json</span>
+              <div class="panel-bar-actions">
+                <button id="btn-load-sample" class="chip-btn" type="button">Load Sample</button>
+                <button id="btn-import-json" class="btn btn-primary btn-sm" type="button">Mount Profile</button>
+              </div>
+            </div>
+            <textarea id="json-input" class="json-editor mono" spellcheck="false" aria-label="Custom scouting profile JSON"></textarea>
+            <p id="json-status" class="mono status-msg">Ready — paste JSON or click Load Sample to test live import.</p>
+          </div>
+
+          <div class="inspector-panel">
+            <div class="panel-bar">
+              <span class="mono muted">active-profile.readonly.json</span>
+              <span class="mono micro-accent">SYNCED</span>
+            </div>
+            <pre id="active-json-view" class="json-preview mono"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dataset Stats & Modular Utility Kit -->
+    <section class="section section-tight">
+      <div class="container">
+        <div class="kit-band">
+          <div class="kit-metric">
+            <strong id="kit-big-num" class="big-num">18</strong>
+            <p class="muted" id="kit-big-caption">Timed opening utility events indexed across 6 maps.</p>
+          </div>
+          <div class="kit-tiles" id="kit-tiles"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Methodology & Engineering Highlights -->
+    <section class="section" id="methodology">
+      <div class="container">
+        <div class="split-header">
+          <div>
+            <p class="eyebrow">05 · ENGINEERING &amp; WORKFLOW</p>
+            <h2>Built for pro desks,<br />not demo fluff.</h2>
+          </div>
+          <p class="muted">
+            Designed for the Cloud9 × JetBrains: Sky's The Limit Hackathon 2026 (Category 1: VAL/GC). Pure ES modules, automated Node tests, and reproducible timing math.
+          </p>
+        </div>
+
+        <div class="method-grid">
+          <article class="method-card">
+            <span class="mono eyebrow-sm">01</span>
+            <h3>Deterministic Timing Engine</h3>
+            <p class="muted">Gap detection, event-window merging, and cue-card synthesis run in pure JavaScript with zero LLM hallucination risk.</p>
+          </article>
+          <article class="method-card">
+            <span class="mono eyebrow-sm">02</span>
+            <h3>Original CAD Floorplans</h3>
+            <p class="muted">Every tactical map renders as clean architectural SVG geometry—fast, zoom-crisp, and fully compliant with Riot developer policies.</p>
+          </article>
+          <article class="method-card">
+            <span class="mono eyebrow-sm">03</span>
+            <h3>One-Screen Freeze-Time UX</h3>
+            <p class="muted">Hit Focus Mode to hide marketing context and run pure scouting prep with keyboard scrubbing and clipboard copy.</p>
+          </article>
+          <article class="method-card">
+            <span class="mono eyebrow-sm">04</span>
+            <h3>Schema Validation Gate</h3>
+            <p class="muted">Custom or GRID-adapted JSON profiles are strictly checked for second bounds, required role metadata, and cue fields before load.</p>
+          </article>
+          <article class="method-card">
+            <span class="mono eyebrow-sm">05</span>
+            <h3>Automated Verification</h3>
+            <p class="muted">Unit-tested with native Node test runner (`node --test`) covering filtering, active-event resolution, gap math, and validation.</p>
+          </article>
+          <article class="method-card">
+            <span class="mono eyebrow-sm">06</span>
+            <h3>JetBrains &amp; Junie Ready</h3>
+            <p class="muted">Structured cleanly around `.idea` / `.junie` guidelines so judges can inspect both product craft and AI-accelerated workflow history.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="#top">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-text">Tell</span>
+          </a>
+          <p class="muted footer-note">Read the utility. Call the round.<br />Cloud9 × JetBrains Hackathon 2026 · Category 1</p>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <h4>PRODUCT</h4>
+            <a href="#workbench">Workbench</a>
+            <a href="#blueprints">Blueprints</a>
+            <a href="#radar">Timing Dial</a>
+          </div>
+          <div>
+            <h4>DATA</h4>
+            <a href="#inspector">JSON Validator</a>
+            <a href="#methodology">Methodology</a>
+          </div>
+          <div>
+            <h4>LICENSE</h4>
+            <span class="muted">MIT Open Source</span>
+            <span class="muted">Original Assets</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-watermark" aria-hidden="true">TELL</div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "tell-scouting",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Opening-round utility timing analyzer and 3-line pre-round counter-call cue card for VALORANT / Game Changers.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "node server.js"
+  }
+}
